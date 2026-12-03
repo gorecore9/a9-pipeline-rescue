@@ -111,7 +111,8 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
-@app.route("/healthz")
+@app.route("/health")   # Cloud Run reserves /healthz on run.app URLs, so the pipeline smoke-tests /health
+@app.route("/healthz")  # kept for local runs and platforms that probe /healthz
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
 
